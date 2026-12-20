@@ -1,0 +1,615 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Aya Ibrahim</title>
+<meta name="claude:search" content="Dark, cinematic one-page portfolio of a Cairo-based VFX producer and compositor. Sections for showreel, compositing, AI work, services, about and contact, plus a career log and tool list. Placeholder frames mark where reel and project videos go. Has a light theme for light-mode viewers.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: dark cinematic single page in numbered sections: text-led hero, credits strip, showreel, compositing, editing, services, about with career log, contact. */
+:root {
+  --bg: #0A0A18;
+  --surface: #12122A;
+  --ink: #F3F2FA;
+  --muted: #A19FC2;
+  --line: #26254A;
+  --accent: #8B5CF6;
+  --accent-ink: #FFFFFF;
+  --g1: #8B5CF6;
+  --g2: #EC4899;
+  --g3: #60A5FA;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    --bg: #F6F5FC;
+    --surface: #FFFFFF;
+    --ink: #14122B;
+    --muted: #5E5B80;
+    --line: #DAD7EE;
+    --accent: #6D28D9;
+    --accent-ink: #FFFFFF;
+    --g1: #6D28D9;
+    --g2: #BE185D;
+    --g3: #2563EB;
+    color-scheme: light;
+  }
+}
+:root[data-theme="light"] {
+  --bg: #F6F5FC;
+  --surface: #FFFFFF;
+  --ink: #14122B;
+  --muted: #5E5B80;
+  --line: #DAD7EE;
+  --accent: #6D28D9;
+  --accent-ink: #FFFFFF;
+  --g1: #6D28D9;
+  --g2: #BE185D;
+  --g3: #2563EB;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 20;
+  background: var(--bg);
+}
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+section[id], main[id] { scroll-margin-top: 64px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* header */
+.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 21;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; }
+.mark {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-weight: 700; font-size: 1.05rem;
+  text-decoration: none; letter-spacing: -0.01em;
+}
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex: none; }
+nav { display: flex; align-items: center; gap: 24px; }
+nav a.link {
+  font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.06em;
+  text-transform: uppercase; text-decoration: none; color: var(--muted);
+}
+nav a.link:hover { color: var(--ink); }
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500;
+  letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none;
+  padding: 10px 18px; border-radius: 3px;
+  background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn.ghost:hover { background: var(--ink); color: var(--bg); filter: none; }
+.top .btn { padding: 7px 14px; }
+@media (max-width: 760px) { nav a.link { display: none; } }
+
+/* hero */
+.hero { padding-block: clamp(56px, 11vw, 128px) clamp(40px, 6vw, 72px); }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--muted); margin: 0 0 22px;
+  display: flex; align-items: center; gap: 10px;
+}
+h1 {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(3.2rem, 12vw, 8rem); line-height: 0.95; letter-spacing: -0.04em;
+  margin: 0 0 24px; text-wrap: balance;
+}
+.hero h1 { color: var(--g1); background: linear-gradient(90deg, var(--g3), var(--g1) 45%, var(--g2)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: 0.08em; }
+.role { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.2rem, 3vw, 1.8rem); line-height: 1.3; margin: 0 0 14px; max-width: 28ch; text-wrap: balance; }
+.lede { max-width: 54ch; color: var(--muted); margin: 0 0 32px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 56px; }
+.stats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px 16px;
+  border-top: 1px solid var(--line); padding-top: 24px; margin: 0;
+}
+.stats div { min-width: 0; }
+.stats dt { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 4vw, 2.4rem); line-height: 1.1; letter-spacing: -0.02em; }
+.stats dd { margin: 6px 0 0; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.stats { }
+.stats dd, .stats dt { margin-inline: 0; }
+@media (max-width: 560px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stats dt { order: 0; }
+
+/* credits */
+.credits { border-block: 1px solid var(--line); padding-block: 22px; }
+.credits .wrap { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 40px; }
+.credits .lab { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.credits span.co { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--ink); opacity: 0.85; }
+
+/* sections */
+section.s { padding-block: clamp(48px, 8vw, 96px); border-top: 1px solid var(--line); }
+section.s:first-of-type { border-top: 0; }
+.sec-head { display: flex; align-items: baseline; gap: 18px; margin-bottom: 32px; flex-wrap: wrap; }
+.num { font-family: var(--font-mono); font-size: 0.85rem; color: var(--accent); letter-spacing: 0.06em; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem, 5vw, 3rem); letter-spacing: -0.03em; line-height: 1.1; margin: 0; text-wrap: balance; }
+.sec-intro { max-width: 58ch; color: var(--muted); margin: -12px 0 32px; }
+
+/* frames */
+.frame { margin: 0; min-width: 0; }
+.screen {
+  position: relative; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden;
+  border-radius: 3px; background: #05050A; border: 1px solid var(--line);
+}
+.screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #05050A; }
+.group { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.screen video.loop { cursor: pointer; }
+.screen.tall { aspect-ratio: 9 / 16; }
+.screen.wide { aspect-ratio: 21 / 9; }
+.bars {
+  position: absolute; inset: 0 0 34% 0;
+  background: linear-gradient(to right,
+    #bfbfbf 0 14.28%, #bfbf00 0 28.57%, #00bfbf 0 42.85%, #00bf00 0 57.14%,
+    #bf00bf 0 71.42%, #bf0000 0 85.7%, #0000bf 0);
+  opacity: 0.55;
+}
+.strip {
+  position: absolute; inset: 66% 0 0 0; padding: 8px 12px;
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  background: #05050A; color: #F1F1F4;
+  font-family: var(--font-mono); font-size: clamp(0.6rem, 1.3vw, 0.75rem);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+.strip b { font-weight: 500; color: #A78BFA; }
+.tag {
+  position: absolute; top: 10px; left: 10px; background: #05050A; color: #F1F1F4;
+  font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 2px; z-index: 1;
+}
+.frame figcaption { margin-top: 12px; }
+.frame h3 { font-family: var(--font-display); font-size: 1.1rem; margin: 0 0 2px; line-height: 1.3; }
+.frame p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 820px) { .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .grid2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* titles wall */
+.marquee { overflow: hidden; padding-block: 8px; -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+.posters { list-style: none; margin: 0; padding: 0; display: flex; width: max-content; animation: marquee 120s linear infinite; }
+.marquee:hover .posters { animation-play-state: paused; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.poster {
+  position: relative; aspect-ratio: 2 / 3; min-width: 0; overflow: hidden; padding: 14px;
+  display: flex; align-items: flex-end; border-radius: 3px; border: 1px solid var(--line); color: #fff;
+  background: linear-gradient(165deg, hsl(var(--h) 62% 36%), hsl(calc(var(--h) + 35) 55% 12%));
+  flex: none; width: 160px; margin-right: 14px;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+.poster::before { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.18) 50%, transparent 60%); transform: translateX(-120%); transition: transform 0.7s ease; }
+.poster:hover { transform: translateY(-4px); border-color: var(--accent); }
+.poster:hover::before { transform: translateX(120%); }
+.pname { position: relative; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; line-height: 1.15; letter-spacing: -0.01em; overflow-wrap: anywhere; text-wrap: balance; }
+.pname::before { content: ""; display: block; width: 22px; height: 2px; background: #fff; opacity: 0.7; margin-bottom: 10px; }
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.poster.has-img { padding: 0; background: #05050A; }
+.poster.has-img .pname { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.more { margin-top: 20px; }
+.more summary { display: inline-block; cursor: pointer; list-style: none; font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); border: 1px solid var(--ink); border-radius: 3px; padding: 8px 16px; }
+.more summary::-webkit-details-marker { display: none; }
+.more summary:hover { background: var(--ink); color: var(--bg); }
+.more[open] summary { background: var(--ink); color: var(--bg); }
+.more-list { list-style: none; margin: 20px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 10px; }
+.more-list li { font-family: var(--font-body); font-size: 0.92rem; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; padding: 3px 11px; background: var(--surface); }
+.poster.ar { direction: rtl; font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", system-ui, sans-serif; }
+.poster.ar .pname { letter-spacing: 0; line-height: 1.35; font-family: inherit; }
+#title-count { font-family: var(--font-display); font-weight: 700; font-size: 1.4em; color: var(--ink); font-variant-numeric: tabular-nums; }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .posters { animation: none; } .marquee { overflow-x: auto; } .poster::before { display: none; } }
+
+/* services */
+.cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 3px; background: var(--surface); }
+.cols > div { padding: 28px 24px; border-inline-start: 1px solid var(--line); min-width: 0; }
+.cols > div:first-child { border-inline-start: 0; }
+@media (max-width: 900px) {
+  .cols { grid-template-columns: minmax(0, 1fr); }
+  .cols > div { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .cols > div:first-child { border-top: 0; }
+}
+.cols h3 { font-family: var(--font-display); font-size: 1.3rem; margin: 0 0 8px; }
+.cols p { margin: 0; color: var(--muted); }
+.ico { display: block; width: 48px; height: 48px; margin-bottom: 16px; color: var(--accent); fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; overflow: visible; }
+.ico * { transform-box: fill-box; transform-origin: center; }
+.ai .f1 { animation: drift-a 3.4s ease-in-out infinite; }
+.ai .f2 { animation: drift-b 3.4s ease-in-out infinite; }
+.ai .f3 { animation: drift-c 3.4s ease-in-out infinite; }
+.ai .spark { fill: currentColor; stroke: none; animation: spark 2.2s ease-in-out infinite; }
+.comp .l1, .comp .l3 { animation: slide 3s ease-in-out infinite; }
+.comp .l2 { animation: slide 3s ease-in-out infinite reverse; }
+.prod .b { transform-origin: left center; animation: grow 3.2s ease-in-out infinite; }
+.prod .b2 { animation-delay: 0.4s; }
+.prod .b3 { animation-delay: 0.8s; }
+.edit .ph { animation: scrub 3.2s ease-in-out infinite; }
+@keyframes drift-a { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-3px, -3px); } }
+@keyframes drift-b { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(0, -1px); } }
+@keyframes drift-c { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(3px, 3px); } }
+@keyframes spark { 0%, 100% { transform: scale(0.65); opacity: 0.5; } 50% { transform: scale(1.2); opacity: 1; } }
+@keyframes slide { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+@keyframes grow { 0% { transform: scaleX(0.25); } 60%, 100% { transform: scaleX(1); } }
+@keyframes scrub { 0% { transform: translateX(0); } 100% { transform: translateX(26px); } }
+@media (prefers-reduced-motion: reduce) { .ico * { animation: none !important; } }
+.tools-row { margin-top: 28px; }
+.tools-row h3 { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.chips li { font-family: var(--font-mono); font-size: 0.85rem; border: 1px solid var(--line); border-radius: 3px; padding: 4px 11px; background: var(--surface); }
+
+/* about */
+.about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 80px); }
+@media (max-width: 820px) { .about-grid { grid-template-columns: minmax(0, 1fr); } }
+.about-grid p.bio { margin: 0 0 18px; max-width: 56ch; }
+.about-grid p.bio.dim { color: var(--muted); }
+h3.sub { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
+.steps { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.steps li { border: 1px solid var(--line); border-radius: 3px; padding: 12px 14px; background: var(--surface); }
+.steps b { display: block; font-family: var(--font-display); font-size: 1rem; }
+.steps span { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--accent); }
+.log { list-style: none; margin: 0; padding: 0; }
+.log li { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 4px 20px; padding-block: 16px; border-top: 1px solid var(--line); }
+.log li:first-child { border-top: 0; padding-top: 0; }
+@media (max-width: 480px) { .log li { grid-template-columns: minmax(0, 1fr); } }
+.when { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.when .live { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex: none; }
+.log h4 { font-family: var(--font-display); font-size: 1.05rem; margin: 0; line-height: 1.35; }
+.log p { margin: 2px 0 0; color: var(--muted); font-size: 0.92rem; }
+.edu { margin-top: 28px; }
+.edu h4 { font-family: var(--font-display); font-size: 1.05rem; margin: 0; line-height: 1.35; }
+.edu p { margin: 2px 0 0; color: var(--muted); font-size: 0.92rem; }
+
+/* contact */
+.contact-big { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.8rem, 6vw, 3.6rem); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 32px; max-width: 18ch; text-wrap: balance; }
+.contact-lines { margin: 0; max-width: 620px; }
+.contact-lines div { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding-block: 14px; border-top: 1px solid var(--line); align-items: baseline; }
+.contact-lines div:last-child { border-bottom: 1px solid var(--line); }
+.contact-lines dt { font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.contact-lines dd { margin: 0; font-family: var(--font-mono); font-size: 0.95rem; overflow-wrap: anywhere; }
+.contact-lines a { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+.contact-lines a:hover { color: var(--accent); }
+.ph { border-bottom: 1px dashed var(--accent); }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px; }
+footer .wrap { display: flex; justify-content: space-between; gap: 10px 24px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.05em; color: var(--muted); }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top"><span class="dot"></span>Aya Ibrahim</a>
+    <nav>
+      <a class="link" href="#showreel">Showreel</a>
+      <a class="link" href="#titles">Titles</a>
+      <a class="link" href="#compositing">Compositing</a>
+      <a class="link" href="#ai-work">AI Work</a>
+      <a class="link" href="#services">Services</a>
+      <a class="link" href="#about">About</a>
+      <a class="btn" href="#contact">Hire me</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow"><span class="dot"></span>VFX Producer · Compositor · AI Artist · Cairo</p>
+      <h1>Aya Ibrahim</h1>
+      <p class="role">Head of VFX Production at Flare Studio.</p>
+      <p class="lede">VFX producer and compositor with 6+ years in film and TV. I also create AI visuals and edit video.</p>
+      <div class="cta">
+        <a class="btn" href="#showreel">Watch showreel</a>
+        <a class="btn ghost" href="#contact">Let's work together</a>
+      </div>
+      <dl class="stats">
+        <div><dt data-count="6" data-suffix="+">6+</dt><dd>Years in media</dd></div>
+        <div><dt data-count="750" data-suffix="+">750+</dt><dd>VFX shots</dd></div>
+        <div><dt data-count="100" data-suffix="+">100+</dt><dd>Titles</dd></div>
+        <div><dt data-count="9">9</dt><dd>People on my team</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="credits">
+    <div class="wrap">
+      <span class="lab">Worked with</span>
+      <span class="co">Flare Studio</span>
+      <span class="co">Pixologic</span>
+      <span class="co">Monkeys</span>
+      <span class="co">BigBang Studios</span>
+      <span class="co">Trend VFX</span>
+    </div>
+  </div>
+
+  <section class="s" id="showreel">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">01</span><h2>Showreel</h2></div>
+      <figure class="frame">
+        <div class="screen"><video src="media/showreel.mp4" poster="media/showreel.jpg" controls playsinline preload="metadata"></video></div>
+        <figcaption><p>Showreel 2025.</p></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="s" id="titles">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">02</span><h2>Titles</h2></div>
+      <p class="sec-intro"><span id="title-count">100+</span> titles I've worked on.</p>
+      <div class="marquee"><ul class="posters" id="poster-grid"></ul></div>
+      <details class="more">
+        <summary>See more <span id="more-count"></span></summary>
+        <ul class="more-list" id="more-list"></ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="s" id="compositing">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">03</span><h2>Compositing</h2></div>
+      <p class="sec-intro">VFX and CG shots from advertising and TV.</p>
+      <h3 class="group">Visa AFCON 2025</h3>
+      <div class="shots">
+        <figure class="frame">
+          <div class="screen"><video class="loop" src="media/visa-codflag.mp4" poster="media/visa-codflag.jpg" muted loop playsinline preload="metadata"></video></div>
+          <figcaption><h3>Cod Flag</h3><p>Sh0020 · Denoise</p></figcaption>
+        </figure>
+        <figure class="frame">
+          <div class="screen"><video class="loop" src="media/visa-egydrum.mp4" poster="media/visa-egydrum.jpg" muted loop playsinline preload="metadata"></video></div>
+          <figcaption><h3>Egy Drum</h3><p>Sh0030 · BD</p></figcaption>
+        </figure>
+        <figure class="frame">
+          <div class="screen"><video class="loop" src="media/visa-lionhead.mp4" poster="media/visa-lionhead.jpg" muted loop playsinline preload="metadata"></video></div>
+          <figcaption><h3>Mrc Lion Head</h3><p>Sh0020 · BD</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="ai-work">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">04</span><h2>AI Work</h2></div>
+      <p class="sec-intro">AI-assisted shots and visuals, with before and after where it helps.</p>
+      <div class="grid2">
+        <figure class="frame">
+          <div class="screen"><video src="media/ai-demo.mp4" poster="media/ai-demo.jpg" controls playsinline preload="metadata"></video></div>
+          <figcaption><h3>Aqua Technology Filters</h3><p>Water filter ad, 30 seconds.</p></figcaption>
+        </figure>
+        <figure class="frame">
+          <div class="screen"><video src="media/ai-demo-2.mp4" poster="media/ai-demo-2.jpg" controls playsinline preload="metadata"></video></div>
+          <figcaption><h3>Thamama Perfume</h3><p>Perfume ad, 30 seconds.</p></figcaption>
+        </figure>
+        <figure class="frame">
+          <div class="screen"><video src="media/ai-demo-3.mp4" poster="media/ai-demo-3.jpg" controls playsinline preload="metadata"></video></div>
+          <figcaption><h3>Thamama Perfume</h3><p>Perfume packaging, 17 seconds.</p></figcaption>
+        </figure>
+        <figure class="frame">
+          <div class="screen"><div class="bars"></div><span class="tag">Placeholder</span><div class="strip"><span><b>AI</b> / 04</span><span>Before / After · Technique</span></div></div>
+          <figcaption><h3>Clip title</h3><p>What the AI did and what you did around it.</p></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="services">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">05</span><h2>Services</h2></div>
+      <div class="cols">
+        <div>
+          <svg class="ico comp" viewBox="0 0 48 48" aria-hidden="true"><rect class="l1" x="8" y="10" width="26" height="8" rx="2"/><rect class="l2" x="8" y="20" width="32" height="8" rx="2"/><rect class="l3" x="8" y="30" width="20" height="8" rx="2"/></svg>
+          <h3>Compositing</h3>
+          <p>Shot-level compositing for film and TV, built in Nuke and After Effects.</p>
+        </div>
+        <div>
+          <svg class="ico prod" viewBox="0 0 48 48" aria-hidden="true"><rect class="b b1" x="8" y="10" width="32" height="6" rx="2"/><rect class="b b2" x="8" y="21" width="24" height="6" rx="2"/><rect class="b b3" x="8" y="32" width="28" height="6" rx="2"/></svg>
+          <h3>VFX production</h3>
+          <p>Planning, team leadership and shot tracking, from kickoff to delivery.</p>
+        </div>
+        <div>
+          <svg class="ico ai" viewBox="0 0 48 48" aria-hidden="true"><rect class="f1" x="6" y="10" width="24" height="18" rx="2" opacity=".4"/><rect class="f2" x="10" y="14" width="24" height="18" rx="2" opacity=".7"/><rect class="f3" x="14" y="18" width="24" height="18" rx="2"/><path d="M17 33l6-7 4 4 3-3 5 6"/><path class="spark" d="M40 6l1.6 4.4L46 12l-4.4 1.6L40 18l-1.6-4.4L34 12l4.4-1.6z"/></svg>
+          <h3>AI visuals</h3>
+          <p>AI-assisted shots and visuals, finished to the same standard as a hand-built comp.</p>
+        </div>
+        <div>
+          <svg class="ico edit" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="14" width="36" height="20" rx="2"/><path d="M15 14v20M24 14v20M33 14v20" opacity=".4"/><path class="ph" d="M10 8v32" stroke-width="2.4"/></svg>
+          <h3>Editing and delivery</h3>
+          <p>Video editing, grading and encoding for distribution.</p>
+        </div>
+      </div>
+      <div class="tools-row">
+        <h3>Tools</h3>
+        <ul class="chips">
+          <li>Nuke</li><li>After Effects</li><li>Premiere Pro</li><li>DaVinci Resolve</li><li>Maya</li><li>ZBrush</li><li>Ftrack</li><li>Cerebro</li><li>Kitsu</li><li>Trello</li><li>Higgsfield</li><li>Midjourney</li><li>Runway</li><li>Kling</li><li>Veo</li><li>ComfyUI</li><li>Stable Diffusion</li><li>Flux</li><li>Adobe Firefly</li><li>ChatGPT</li><li>Gemini</li><li>Claude</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">06</span><h2>About</h2></div>
+      <div class="about-grid">
+        <div>
+          <p class="bio">I'm a post-production and VFX producer based in Cairo, with more than six years in media. I started as a compositor, became a co-lead, and now run VFX production at Flare Studio with a team of nine: seven compositors and two junior VFX producers.</p>
+          <p class="bio dim">I work in Arabic and English, and I'm comfortable on both the artist's side and the schedule's side of a shot.</p>
+          <ol class="steps">
+            <li><span>01</span><b>Brief</b></li>
+            <li><span>02</span><b>Build</b></li>
+            <li><span>03</span><b>Review</b></li>
+            <li><span>04</span><b>Deliver</b></li>
+          </ol>
+          <div class="edu">
+            <h3 class="sub">Education</h3>
+            <h4>Professional Diploma in Visual Effects and Filmmaking</h4>
+            <p>ITI, 2020 to 2021</p>
+          </div>
+        </div>
+        <div>
+          <h3 class="sub">Career log</h3>
+          <ol class="log">
+            <li>
+              <div class="when"><span class="live"></span>02.2026 → Now</div>
+              <div><h4>Head of VFX Production</h4><p>Flare Studio. Leads a team of nine.</p></div>
+            </li>
+            <li>
+              <div class="when">01.2026 → 12.2026</div>
+              <div><h4>Distribution Encoder / Video Editor</h4><p>Pixologic</p></div>
+            </li>
+            <li>
+              <div class="when">10.2025 → 01.2026</div>
+              <div><h4>Senior VFX Compositor</h4><p>Monkeys</p></div>
+            </li>
+            <li>
+              <div class="when">2025</div>
+              <div><h4>VFX Producer / Supervisor</h4><p>BigBang Studios. Egyptian TV series.</p></div>
+            </li>
+            <li>
+              <div class="when">09.2021 → 01.2025</div>
+              <div><h4>Senior VFX Compositor / Co-Lead</h4><p>Trend VFX</p></div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="s" id="contact">
+    <div class="wrap">
+      <div class="sec-head"><span class="num">07</span><h2>Contact</h2></div>
+      <p class="contact-big">Have a project in mind? Let's talk.</p>
+      <dl class="contact-lines">
+        <div><dt>Email</dt><dd><a href="mailto:ayaoovfx@gmail.com">ayaoovfx@gmail.com</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/201280538278" target="_blank" rel="noopener">+20 128 053 8278</a></dd></div>
+        <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/aya-ibrahim1/" target="_blank" rel="noopener">linkedin.com/in/aya-ibrahim1</a></dd></div>
+        <div><dt>CV</dt><dd><a href="media/Aya_Ibrahim_CV.pdf" target="_blank" rel="noopener">Open CV (PDF)</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aya Ibrahim</span>
+    <span>Project names and marks belong to their respective owners.</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var titles = ["Kamel El 3dad", "Ahwa El Mahatta", "Nogoum Al Sahel", "Fekra El Sa7er", "El Hashashin", "Elkateba 101 Elkayan", "Harb", "Shamarekh", "Mirage", "Mamlket Elhareer", "Dicker El 3bid", "Into the Dark", "Madah 4", "Zaman Alajaj", "Shalaby", "GFG", "Hadath Belfe3l", "Khiot Ma3azib", "Oscar", "Menbar", "Elserdab", "Drakola Ra3", "Alserp", "Beet Elrouby", "Cave", "The Exchange", "Betlo3 Elroh", "Fe Bitna Ropot", "Tslem Ahaloi", "We Ramdan Hwa Hwa", "Nezouh", "Toba", "Al-Aghar", "Akher Ragel Fel 3alam", "Gawla Akhera", "El Ekhtyar 2", "El Ekhtyar 3", "60 Di2ia", "Ziko", "Godran", "11:11", "Cabeter", "Al Etehad", "Abo Sadam", "Emarat Expo", "Oxi", "Rto", "Lif", "We", "El Mashraha", "Johnson", "Prt", "Iss", "Elmdina", "Abyah", "Elmansora El Gdida", "Te", "Nasab First Class", "Mehwar T3mir", "Montazah", "Wv", "Family Group", "Timeline", "Tdr", "KSA World Cup", "Revenge Saadah", "Jedda Airport", "TE02", "MOC", "Trend Documentary", "Qatar BTS", "Qatar Shop", "WC2034 Dreams", "NCVC", "Toshka", "D Nile", "الروضه", "مجدي يعقوب", "رينج", "الكابتن", "ليبتون", "اوسما", "عمر خيرت", "كفا", "مدفع رمضان", "لا للمخدرات", "اجير", "حديد عز", "الاميرة", "فيلم هالد", "هاديا", "Mar"];
+  var art = {"Kamel El 3dad": "media/posters/kamel-el-3dad.jpg", "Ahwa El Mahatta": "media/posters/ahwa-el-mahatta.jpg", "Nogoum Al Sahel": "media/posters/nogoum-al-sahel.jpg", "Fekra El Sa7er": "media/posters/fekra-el-sa7er.jpg", "El Hashashin": "media/posters/el-hashashin.jpg", "Elkateba 101 Elkayan": "media/posters/elkateba-101.jpg", "Harb": "media/posters/harb.jpg", "Shamarekh": "media/posters/shamarekh.jpg", "Mirage": "media/posters/mirage.jpg", "Mamlket Elhareer": "media/posters/mamlket-elhareer.jpg", "Dicker El 3bid": "media/posters/dicker-el-3bid.jpg", "Into the Dark": "media/posters/into-the-dark.jpg", "Madah 4": "media/posters/madah-4.jpg", "Zaman Alajaj": "media/posters/zaman-alajaj.jpg", "Shalaby": "media/posters/shalaby.jpg", "GFG": "media/posters/gfg.jpg", "Hadath Belfe3l": "media/posters/hadath-belfe3l.jpg", "Khiot Ma3azib": "media/posters/khiot-ma3azib.jpg", "Oscar": "media/posters/oscar.jpg", "Menbar": "media/posters/menbar.jpg", "Elserdab": "media/posters/omar-affendi.jpg", "Drakola Ra3": "media/posters/drakola-ra3.jpg", "Alserp": "media/posters/alserp.jpg", "Beet Elrouby": "media/posters/beet-elrouby.jpg", "Cave": "media/posters/wadi-el-gen.jpg", "The Exchange": "media/posters/the-exchange.jpg", "Betlo3 Elroh": "media/posters/betlo3-elroh.jpg", "Fe Bitna Ropot": "media/posters/fe-bitna-ropot.jpg", "Tslem Ahaloi": "media/posters/tslem-ahaloi.jpg", "We Ramdan Hwa Hwa": "media/posters/we-ramdan.jpg", "Nezouh": "media/posters/nezouh.jpg", "Toba": "media/posters/toba.jpg", "Al-Aghar": "media/posters/al-aghar.jpg", "Akher Ragel Fel 3alam": "media/posters/akher-ragel.jpg", "Gawla Akhera": "media/posters/gawla-akhera.jpg", "El Ekhtyar 2": "media/posters/el-ekhtyar-2.jpg", "El Ekhtyar 3": "media/posters/el-ekhtyar-3.jpg", "60 Di2ia": "media/posters/60-di2ia.jpg", "Ziko": "media/posters/ziko.jpg", "Godran": "media/posters/godran.jpg", "11:11": "media/posters/11-11.jpg"};
+  var hues = [265, 285, 305, 325, 220, 245];
+  var grid = document.getElementById("poster-grid");
+  var moreList = document.getElementById("more-list");
+  var moreCount = 0;
+  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return Math.abs(h); }
+  titles.forEach(function (t, i) {
+    if (!art[t]) {
+      var mi = document.createElement("li");
+      mi.textContent = t;
+      if (/[\u0600-\u06FF]/.test(t)) mi.setAttribute("dir", "rtl");
+      moreList.appendChild(mi);
+      moreCount++;
+      return;
+    }
+    var li = document.createElement("li");
+    li.className = "poster";
+    if (/[\u0600-\u06FF]/.test(t)) li.classList.add("ar");
+    li.style.setProperty("--h", hues[hash(t) % hues.length]);
+    li.style.setProperty("--i", i);
+    var name = document.createElement("span");
+    name.className = "pname";
+    name.textContent = t;
+    if (art[t]) {
+      var img = document.createElement("img");
+      img.src = art[t];
+      img.alt = t;
+      img.decoding = "async";
+      li.classList.add("has-img");
+      li.appendChild(img);
+    }
+    li.appendChild(name);
+    grid.appendChild(li);
+  });
+  document.getElementById("more-count").textContent = "(" + moreCount + ")";
+  Array.prototype.slice.call(grid.children).forEach(function (c) {
+    var k = c.cloneNode(true);
+    k.setAttribute("aria-hidden", "true");
+    grid.appendChild(k);
+  });
+  var out = document.getElementById("title-count");
+  var n = 100;
+  out.textContent = n + "+";
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var t0 = null;
+    requestAnimationFrame(function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min((ts - t0) / 1200, 1);
+      out.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))) + (p < 1 ? "" : "+");
+      if (p < 1) requestAnimationFrame(step);
+    });
+  }
+})();
+</script>
+
+<script>
+(function () {
+  var vids = document.querySelectorAll("video.loop");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  vids.forEach(function (v) {
+    v.addEventListener("click", function () { if (v.paused) { v.play().catch(function () {}); } else { v.pause(); } });
+  });
+  if (reduce || !("IntersectionObserver" in window)) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.play().catch(function () {}); } else { e.target.pause(); }
+    });
+  }, { threshold: 0.5 });
+  vids.forEach(function (v) { io.observe(v); });
+})();
+</script>
+
+<script>
+(function () {
+  var els = document.querySelectorAll(".stats dt[data-count]");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  els.forEach(function (el) {
+    var n = parseInt(el.getAttribute("data-count"), 10);
+    var suf = el.getAttribute("data-suffix") || "";
+    var t0 = null;
+    requestAnimationFrame(function step(ts) {
+      if (t0 === null) t0 = ts;
+      var p = Math.min((ts - t0) / 1400, 1);
+      el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))) + (p < 1 ? "" : suf);
+      if (p < 1) requestAnimationFrame(step);
+    });
+  });
+})();
+</script>
+
+</body></html>
