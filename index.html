@@ -176,6 +176,18 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.9rem
 .screen video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #05050A; }
 .group { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
 .shots { display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
+.ba { position: relative; aspect-ratio: 16 / 9; max-width: 100%; overflow: hidden; border-radius: 3px; border: 1px solid var(--line); background: #05050A; user-select: none; -webkit-user-select: none; }
+.ba video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #05050A; }
+.ba .ba-a { clip-path: inset(0 0 0 50%); }
+.ba .ba-tag-r { left: auto; right: 10px; }
+.ba-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: #fff; pointer-events: none; z-index: 2; }
+.ba-line span { position: absolute; top: 50%; left: 50%; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: #05050A; border: 2px solid #fff; }
+.ba-line span::before, .ba-line span::after { content: ""; position: absolute; top: 50%; width: 7px; height: 7px; margin-top: -4px; border-top: 2px solid #fff; border-left: 2px solid #fff; }
+.ba-line span::before { left: 8px; transform: rotate(-45deg); }
+.ba-line span::after { right: 8px; transform: rotate(135deg); }
+.ba input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; z-index: 3; touch-action: pan-y; }
+.ba input[type="range"]:focus-visible + .ba-play, .ba:focus-within .ba-line span { border-color: var(--accent); }
+.ba-play { position: absolute; left: 10px; bottom: 10px; z-index: 4; font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: #F1F1F4; background: rgba(5, 5, 10, 0.75); border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 2px; padding: 4px 9px; cursor: pointer; }
 .shots .frame h3 { font-size: 1.3rem; }
 .screen video.loop { cursor: pointer; }
 .screen.tall { aspect-ratio: 9 / 16; }
@@ -409,7 +421,19 @@ footer .wrap { display: flex; justify-content: space-between; gap: 10px 24px; fl
     <div class="wrap">
       <div class="sec-head"><span class="num">03</span><h2>Compositing</h2></div>
       <p class="sec-intro">VFX and CG shots from advertising and TV.</p>
-      <h3 class="group">Visa AFCON 2025</h3>
+      <h3 class="group">Happy Wan</h3>
+      <figure class="frame ba-wrap">
+        <div class="ba">
+          <video class="ba-b" src="media/ba-before.mp4" poster="media/ba-before.jpg" muted playsinline preload="auto"></video>
+          <video class="ba-a" src="media/ba-after.mp4" poster="media/ba-after.jpg" muted playsinline preload="auto"></video>
+          <span class="tag ba-tag-l">Before</span><span class="tag ba-tag-r">After</span>
+          <div class="ba-line"><span></span></div>
+          <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Drag to compare before and after">
+          <button type="button" class="ba-play">Pause</button>
+        </div>
+        <figcaption><h3>Green screen to final comp</h3><p>Sh 011_010 · Drag the line to compare.</p></figcaption>
+      </figure>
+      <h3 class="group" style="margin-top:56px">Visa AFCON 2025</h3>
       <div class="shots">
         <figure class="frame">
           <div class="screen"><video class="loop" src="media/visa-codflag.mp4" poster="media/visa-codflag.jpg" muted loop playsinline preload="metadata"></video></div>
@@ -424,7 +448,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 10px 24px; fl
           <figcaption><h3>Mrc Lion Head</h3><p>Sh0020 · BD</p></figcaption>
         </figure>
       </div>
-      <h3 class="group" style="margin-top:56px">More shots</h3>
+      <h3 class="group" style="margin-top:56px">TDK</h3>
       <div class="shots">
         <figure class="frame">
           <div class="screen"><video class="loop" src="media/shot-1.mp4" poster="media/shot-1.jpg" muted loop playsinline preload="metadata"></video></div>
@@ -652,6 +676,32 @@ footer .wrap { display: flex; justify-content: space-between; gap: 10px 24px; fl
       if (p < 1) requestAnimationFrame(step);
     });
   }
+})();
+</script>
+
+<script>
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".ba").forEach(function (box) {
+    var b = box.querySelector(".ba-b"), a = box.querySelector(".ba-a");
+    var r = box.querySelector("input"), line = box.querySelector(".ba-line"), btn = box.querySelector(".ba-play");
+    var END = 5.4, want = !reduce, visible = false, raf = 0;
+    function set(v) { a.style.clipPath = "inset(0 0 0 " + v + "%)"; line.style.left = v + "%"; }
+    r.addEventListener("input", function () { set(r.value); });
+    set(r.value);
+    function tick() {
+      if (a.currentTime >= END || b.currentTime >= END) { a.currentTime = 0; b.currentTime = 0; }
+      else if (Math.abs(a.currentTime - b.currentTime) > 0.1) { b.currentTime = a.currentTime; }
+      raf = requestAnimationFrame(tick);
+    }
+    function play() { a.play().catch(function () {}); b.play().catch(function () {}); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+    function pause() { a.pause(); b.pause(); cancelAnimationFrame(raf); }
+    function update() { if (want && visible) { play(); } else { pause(); } btn.textContent = want ? "Pause" : "Play"; }
+    btn.addEventListener("click", function () { want = !want; update(); });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { visible = es[0].isIntersecting; update(); }, { threshold: 0.4 }).observe(box);
+    } else { visible = true; update(); }
+  });
 })();
 </script>
 
